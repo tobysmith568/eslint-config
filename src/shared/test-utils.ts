@@ -55,7 +55,8 @@ export const assertWellFormed = (
 ): void => {
   expect(config).toBeArray();
   expect(config.length).toBeGreaterThan(0);
-  expect(config.every(c => typeof c === "object" && c !== null)).toBe(true);
+  const everyIsObject = config.every(c => typeof c === "object" && c !== null);
+  expect(everyIsObject).toBe(true);
 
   if (!allowFiles) {
     // Any config object listed here is deciding which files it applies to

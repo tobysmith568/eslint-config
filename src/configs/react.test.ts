@@ -11,8 +11,11 @@ describe("react", () => {
   it("enables react and react-hooks rules", async () => {
     const resolved = await resolve([recommended, react], "src/a.tsx");
 
-    expect(severity(resolved, "react/jsx-key")).toBe(2);
-    expect(severity(resolved, "react-hooks/rules-of-hooks")).toBe(2);
-    expect(severity(resolved, "react/react-in-jsx-scope")).toBe(0);
+    const jsxKeySeverity = severity(resolved, "react/jsx-key");
+    expect(jsxKeySeverity).toBe(2);
+    const rulesOfHooksSeverity = severity(resolved, "react-hooks/rules-of-hooks");
+    expect(rulesOfHooksSeverity).toBe(2);
+    const reactInJsxScopeSeverity = severity(resolved, "react/react-in-jsx-scope");
+    expect(reactInJsxScopeSeverity).toBe(0);
   });
 });

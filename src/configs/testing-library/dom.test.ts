@@ -14,7 +14,12 @@ describe("testing-library/dom", () => {
       "src/a.test.ts"
     );
 
-    expect(severity(resolved, "testing-library/await-async-queries")).toBe(2);
-    expect(severity(resolved, "testing-library/render-result-naming-convention")).toBeUndefined();
+    const awaitAsyncQueriesSeverity = severity(resolved, "testing-library/await-async-queries");
+    expect(awaitAsyncQueriesSeverity).toBe(2);
+    const renderResultNamingConventionSeverity = severity(
+      resolved,
+      "testing-library/render-result-naming-convention"
+    );
+    expect(renderResultNamingConventionSeverity).toBeUndefined();
   });
 });

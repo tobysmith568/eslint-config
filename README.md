@@ -63,6 +63,10 @@ The test framework configs (`jest`, `vitest`, `playwright` and `cypress`) also r
 { files: ["**/*.spec.ts"], extends: [test] }
 ```
 
+### Code style
+
+`recommended` also enforces a few house style rules: arrow functions bound to a `const` instead of `function` declarations (`func-style`), braces on every `if`/`else` (`curly`), no `SHOUTY_SNAKE_CASE` constants (`@typescript-eslint/naming-convention`), and no call nested directly inside another call's arguments (`no-restricted-syntax`). The `prettier` config turns `curly` back on after Prettier's config disables it, so keep `prettier` last.
+
 ### Astro
 
 The `astro` config enables the [eslint-plugin-astro](https://github.com/ota-meshi/eslint-plugin-astro) `recommended` and `jsx-a11y-strict` rules, plus `astro/no-set-html-directive` and `astro/no-unused-css-selector`. It already only applies to `.astro` files, so it doesn't need `files`:

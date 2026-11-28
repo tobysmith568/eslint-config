@@ -11,7 +11,8 @@ describe("node", () => {
   it("only adds node globals", async () => {
     const resolved = await resolve([recommended, node], "src/a.ts");
 
-    expect(globalNames(resolved)).toContain("process");
-    expect(globalNames(resolved)).not.toContain("window");
+    const globals = globalNames(resolved);
+    expect(globals).toContain("process");
+    expect(globals).not.toContain("window");
   });
 });

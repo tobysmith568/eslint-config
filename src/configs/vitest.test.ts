@@ -13,8 +13,11 @@ describe("vitest", () => {
 
     const test = await resolve(consumer, "src/a.test.ts");
 
-    expect(severity(test, "vitest/no-focused-tests")).toBe(2);
-    expect(globalNames(test)).toContain("vi");
-    expect(severity(test, "@typescript-eslint/no-explicit-any")).toBe(0);
+    const testNoFocusedTestsSeverity = severity(test, "vitest/no-focused-tests");
+    expect(testNoFocusedTestsSeverity).toBe(2);
+    const testGlobals = globalNames(test);
+    expect(testGlobals).toContain("vi");
+    const testNoExplicitAnySeverity = severity(test, "@typescript-eslint/no-explicit-any");
+    expect(testNoExplicitAnySeverity).toBe(0);
   });
 });

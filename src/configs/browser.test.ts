@@ -11,7 +11,8 @@ describe("browser", () => {
   it("only adds browser globals", async () => {
     const resolved = await resolve([recommended, browser], "src/a.ts");
 
-    expect(globalNames(resolved)).toContain("window");
-    expect(globalNames(resolved)).not.toContain("process");
+    const globals = globalNames(resolved);
+    expect(globals).toContain("window");
+    expect(globals).not.toContain("process");
   });
 });

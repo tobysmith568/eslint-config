@@ -11,6 +11,14 @@ describe("prettier", () => {
   it("disables formatting rules when opted in", async () => {
     const resolved = await resolve([recommended, prettier], "src/a.ts");
 
-    expect(severity(resolved, "no-unexpected-multiline")).toBe(0);
+    const noUnexpectedMultilineSeverity = severity(resolved, "no-unexpected-multiline");
+    expect(noUnexpectedMultilineSeverity).toBe(0);
+  });
+
+  it("keeps curly braces required", async () => {
+    const resolved = await resolve([recommended, prettier], "src/a.ts");
+
+    const curlySeverity = severity(resolved, "curly");
+    expect(curlySeverity).toBe(2);
   });
 });

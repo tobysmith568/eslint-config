@@ -14,9 +14,12 @@ describe("cypress", () => {
     const cy = await resolve(consumer, "cypress/a.cy.ts");
     const source = await resolve(consumer, "src/a.ts");
 
-    expect(severity(cy, "cypress/no-assigning-return-values")).toBe(2);
-    expect(severity(cy, "@typescript-eslint/no-explicit-any")).toBe(0);
-    expect(pluginNames(source)).not.toContain("cypress");
+    const cyNoAssigningReturnValuesSeverity = severity(cy, "cypress/no-assigning-return-values");
+    expect(cyNoAssigningReturnValuesSeverity).toBe(2);
+    const cyNoExplicitAnySeverity = severity(cy, "@typescript-eslint/no-explicit-any");
+    expect(cyNoExplicitAnySeverity).toBe(0);
+    const sourcePlugins = pluginNames(source);
+    expect(sourcePlugins).not.toContain("cypress");
   });
 
   it("does not bring in the playwright plugin", async () => {
@@ -25,6 +28,7 @@ describe("cypress", () => {
       "cypress/a.cy.ts"
     );
 
-    expect(pluginNames(cy)).not.toContain("playwright");
+    const cyPlugins = pluginNames(cy);
+    expect(cyPlugins).not.toContain("playwright");
   });
 });

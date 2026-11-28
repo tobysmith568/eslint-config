@@ -15,14 +15,18 @@ describe("next", () => {
     const inScope = await resolve(consumer, "app/page.tsx");
     const outOfScope = await resolve(consumer, "src/other.tsx");
 
-    expect(severity(inScope, "@next/next/no-img-element")).toBe(1);
-    expect(severity(outOfScope, "@next/next/no-img-element")).toBeUndefined();
+    const inScopeNoImgElementSeverity = severity(inScope, "@next/next/no-img-element");
+    expect(inScopeNoImgElementSeverity).toBe(1);
+    const outOfScopeNoImgElementSeverity = severity(outOfScope, "@next/next/no-img-element");
+    expect(outOfScopeNoImgElementSeverity).toBeUndefined();
   });
 
   it("can be composed with the react config", async () => {
     const resolved = await resolve([recommended, react, next], "src/a.tsx");
 
-    expect(severity(resolved, "react/jsx-key")).toBe(2);
-    expect(severity(resolved, "@next/next/no-img-element")).toBe(1);
+    const jsxKeySeverity = severity(resolved, "react/jsx-key");
+    expect(jsxKeySeverity).toBe(2);
+    const noImgElementSeverity = severity(resolved, "@next/next/no-img-element");
+    expect(noImgElementSeverity).toBe(1);
   });
 });

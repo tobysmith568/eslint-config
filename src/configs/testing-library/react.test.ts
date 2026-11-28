@@ -14,6 +14,10 @@ describe("testing-library/react", () => {
       "src/a.test.tsx"
     );
 
-    expect(severity(resolved, "testing-library/render-result-naming-convention")).toBe(2);
+    const renderResultNamingConventionSeverity = severity(
+      resolved,
+      "testing-library/render-result-naming-convention"
+    );
+    expect(renderResultNamingConventionSeverity).toBe(2);
   });
 });
