@@ -15,7 +15,10 @@ const config: Linter.Config[] = [
       "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-non-null-asserted-optional-chain": "off",
-      "@typescript-eslint/no-var-requires": "off"
+      "@typescript-eslint/no-var-requires": "off",
+      // Nested calls like `expect(getThing(x))` are idiomatic in tests; `recommended` only uses
+      // `no-restricted-syntax` for its nested call selectors, so turning it off here drops nothing else
+      "no-restricted-syntax": "off"
     }
   }
 ];
