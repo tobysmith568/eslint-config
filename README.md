@@ -57,7 +57,7 @@ Everything except `recommended` is opt-in. All of the plugins are bundled as dep
 | `@tobysmith568/eslint-config/testing-library/dom`   | Testing Library (DOM) rules                                                        |
 | `@tobysmith568/eslint-config/testing-library/react` | Testing Library (React) rules                                                      |
 
-The test framework configs (`jest`, `vitest`, `playwright` and `cypress`) also relax a few strict TypeScript rules, like `no-explicit-any`, for the files they are applied to. If your test framework isn't one of those (e.g. `bun:test` or `node:test`), use `test` to get just those relaxations without any framework's rules or globals:
+The test framework configs (`jest`, `vitest`, `playwright` and `cypress`) also relax a few strict rules for the files they are applied to: TypeScript rules like `no-explicit-any`, and the nested call restriction, so `expect(getThing(x))` is allowed in tests. If your test framework isn't one of those (e.g. `bun:test` or `node:test`), use `test` to get just those relaxations without any framework's rules or globals:
 
 ```js
 { files: ["**/*.spec.ts"], extends: [test] }

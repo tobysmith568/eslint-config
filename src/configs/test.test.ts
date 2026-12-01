@@ -25,6 +25,18 @@ describe("test", () => {
     expect(sourceNoExplicitAnySeverity).toBe(2);
   });
 
+  it("allows nested calls in the files it is scoped to only", async () => {
+    const consumer = [recommended, { files: ["**/*.spec.ts"], extends: [test] }];
+
+    const spec = await resolve(consumer, "src/a.spec.ts");
+    const source = await resolve(consumer, "src/a.ts");
+
+    const specNoRestrictedSyntaxSeverity = severity(spec, "no-restricted-syntax");
+    expect(specNoRestrictedSyntaxSeverity).toBe(0);
+    const sourceNoRestrictedSyntaxSeverity = severity(source, "no-restricted-syntax");
+    expect(sourceNoRestrictedSyntaxSeverity).toBe(2);
+  });
+
   it("does not bring in any test framework plugin", async () => {
     const spec = await resolve(
       [recommended, { files: ["**/*.spec.ts"], extends: [test] }],
