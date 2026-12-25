@@ -120,7 +120,7 @@
   ],
   "devDependencies": {
     "@license-cop/permissive": "^2.2.1",
-    "@tobysmith568/prettier-config": "^2.2.1",
+    "@tobysmith568/prettier-config": "^3.0.0",
     "@types/bun": "^1.3.14",
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0",
